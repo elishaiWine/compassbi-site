@@ -1312,6 +1312,63 @@ html.still .hero-rain{display:none}
   text-shadow:0 1px 12px rgba(20,19,60,.55)}
 @media(max-width:640px){.plan-band{aspect-ratio:5/2}}
 
+.bl-home{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){ .bl-home{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px} }
+.bl-text .h-l{margin:0 0 20px}
+.bl-text p{margin:0 0 12px;max-width:52ch;color:var(--ink-dim);line-height:1.65}
+.bl-text a.link-arrow{margin-top:14px;text-decoration:none}
+.bl-hub{margin:0 auto;width:100%;max-width:560px}
+.bl-hub ul{list-style:none;margin:0;padding:0}
+.bl-hub .bl-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.bl-pillars .bl-pillar{position:relative;min-height:240px;box-sizing:border-box;padding:24px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  background:var(--white);border:1px solid var(--border-card);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);color:var(--ink-strong);font-weight:var(--weight-medium);font-size:1rem;line-height:1.2}
+
+.bl-pillars .bl-pillar::after{content:"";position:absolute;inset-inline-start:50%;bottom:-17px;width:2px;height:16px;
+  margin-inline-start:-1px;background:var(--purple-300);transform-origin:bottom}
+.bl-pillar .bl-ico{width:24px;height:24px;fill:none;stroke:var(--brand-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bl-pillar .bl-bars{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:14px}
+.bl-bars i{display:block;height:8px;width:100%;border-radius:var(--radius-sm);background:var(--purple-tint)}
+.bl-bars i:nth-child(2){width:70%}
+.bl-bars i:nth-child(3){width:85%}
+.bl-hub .bl-base{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 20px;
+  border-radius:10px;background:var(--brand-purple);color:var(--white);box-shadow:var(--shadow-overlay);text-align:center}
+.bl-base strong{font-size:1.35rem;line-height:1.1;font-weight:var(--weight-bold)}
+.bl-hub .bl-terms{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
+.bl-terms .bl-term{padding:5px 12px;border-radius:var(--radius-md);background:var(--purple-600);color:var(--white);
+  font-size:.875rem;font-weight:var(--weight-medium);white-space:nowrap}
+
+.bl-hub.in .bl-pillar{animation:bl-rise 4s var(--ease-standard) infinite}
+.bl-hub.in .bl-pillar:nth-child(2){animation-delay:.07s}
+.bl-hub.in .bl-pillar:nth-child(3){animation-delay:.14s}
+.bl-hub.in .bl-pillar:nth-child(4){animation-delay:.21s}
+.bl-hub.in .bl-pillar::after{animation:bl-stub 4s var(--ease-standard) infinite}
+.bl-hub.in .bl-term{animation:bl-lit 4s ease-in-out .7s infinite}
+.bl-hub.in .bl-term:nth-child(2){animation-delay:1.3s}
+.bl-hub.in .bl-term:nth-child(3){animation-delay:1.9s}
+.bl-hub.in .bl-term:nth-child(4){animation-delay:2.5s}
+
+@keyframes bl-rise{0%{clip-path:inset(100% -8px -20px -8px);opacity:1}10%,88%{clip-path:inset(-8px -8px -20px -8px);opacity:1}
+  95%{clip-path:inset(-8px -8px -20px -8px);opacity:0}100%{clip-path:inset(100% -8px -20px -8px);opacity:0}}
+@keyframes bl-stub{0%,10%{transform:scaleY(0)}16%,88%{transform:scaleY(1)}95%,100%{transform:scaleY(0)}}
+@keyframes bl-lit{0%,3%,14%,100%{background:var(--purple-600);color:var(--white)}5%,12%{background:var(--white);color:var(--brand-purple)}}
+
+html.still .bl-hub .bl-pillar,html.still .bl-hub .bl-pillar::after,html.still .bl-hub .bl-term{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  .bl-hub.in .bl-pillar,.bl-hub.in .bl-pillar::after,.bl-hub.in .bl-term{animation:none}
+}
+@media (max-width:560px){
+  .bl-hub .bl-pillars{gap:8px}
+  .bl-pillars .bl-pillar{min-height:184px;padding:18px 4px;font-size:.85rem;gap:8px}
+  .bl-pillar .bl-bars{gap:8px;margin-top:10px;width:76%}
+  .bl-terms .bl-term{font-size:.8rem;padding:4px 10px}
+}
+@media (max-width:359px){
+  .bl-hub .bl-pillars{gap:4px}
+  .bl-pillars .bl-pillar{padding:16px 2px;font-size:.75rem}
+}
+
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 
 .mf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
@@ -1386,6 +1443,17 @@ html{scroll-padding-top:88px}
   color:var(--white);background:var(--indigo, #21076A)}
 .mf-steps strong{display:block;color:var(--ink);margin-bottom:2px}
 @media (min-width:900px){ .mf-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px} }
+
+.mf-steps.bl-steps{margin:26px 0 30px}
+.mf-steps.bl-steps li{padding-top:7px}
+.mf-sec .mf-ctas{margin-top:26px}
+
+.mf-sec:not(.mf-end){padding:48px 44px;margin-block:24px;border-top:0;border-radius:var(--radius-lg);
+  background:color-mix(in srgb,var(--purple-tint) 22%,var(--white));
+  --ink-dim:color-mix(in srgb,var(--ink-900) 82%,var(--white))}
+@media (max-width:640px){ .mf-sec:not(.mf-end){padding:32px 20px} }
+
+.mf-sec[tabindex="-1"]:focus{outline:none}
 
 .mf-faq{display:grid;gap:0;max-width:62ch}
 .mf-q{border-bottom:1px solid var(--hair, #E4E0D8)}
@@ -1481,6 +1549,22 @@ html{scroll-padding-top:88px}
   <section class="wrap mf-sec" aria-labelledby="mfWho">
     <h2 class="h-l" id="mfWho" data-i18n="mf.who.h">למנהלים שרוצים לשאול ולא לחכות</h2>
     <p data-i18n="mf.who.p">אם כל שאלה חדשה על המספרים הופכת לבקשת דוח, התשובה מגיעה אחרי שההחלטה כבר התקבלה. כאן שואלים בשפה חופשית ומקבלים תשובה מהנתונים של העסק.</p>
+  </section>
+
+  <section class="wrap mf-sec bl-sec" id="business-language" tabindex="-1" aria-labelledby="mfLang">
+    <h2 class="h-l" id="mfLang" data-i18n="ai.bl.h">השפה העסקית שה-AI מבין</h2>
+    <p data-i18n="ai.bl.p1">כשמחברים AI ישר ל-Priority, התשובות לא תמיד נכונות.</p>
+    <p data-i18n="ai.bl.p2">ה-AI רואה טבלאות ושדות. הוא לא יודע מה נחשב אצלכם "רווח גולמי", איזה לקוח הוא "לקוח פעיל" ומתי חוב נחשב "בפיגור".</p>
+    <p data-i18n="ai.bl.p3">לכן אנחנו מתחילים מהשפה העסקית:</p>
+    <ol class="mf-steps bl-steps">
+      <li data-i18n="ai.bl.s1">מגדירים כל מושג עסקי פעם אחת, באותו אופן לכל הארגון.</li>
+      <li data-i18n="ai.bl.s2">מחברים כל הגדרה לנתונים ב-Priority.</li>
+      <li data-i18n="ai.bl.s3">בונים את ה-AI על השפה הזו, כך שהוא עונה במונחים שלכם.</li>
+    </ol>
+    <p data-i18n="ai.bl.p4">לצד ה-AI עומדים הדשבורדים, הדוחות וההתראות, וכולם בנויים על אותה שפה.</p>
+    <p data-i18n="ai.bl.p5">שואלים את ה-AI, פותחים דשבורד, מפיקים דוח או מקבלים התראה, ובכל מקרה מקבלים אותם מספרים.</p>
+    <p data-i18n="ai.bl.p6">התוצאה: פחות ויכוחים על נתונים, החלטות מהירות יותר, ו-AI שאפשר לסמוך עליו מהיום הראשון.</p>
+    <div class="mf-ctas"><a class="btn btn-fill" href="#contact" data-i18n="ai.bl.cta">לשיחת היכרות</a></div>
   </section>
 
   <section class="wrap mf-sec" id="agent" tabindex="-1" aria-labelledby="mfMod">
@@ -1699,6 +1783,17 @@ html{scroll-padding-top:88px}
     "mf.cta2":"Schedule an intro call",
     "mf.who.h":"For managers who want to ask, not wait",
     "mf.who.p":"If every new question about the numbers turns into a report request, the answer arrives after the decision is made. Here you ask in plain language and get an answer from your own business data.",
+    "ai.bl.h":"The business language AI understands",
+    "ai.bl.p1":"When you connect AI straight to Priority or NetSuite, the answers aren't always right.",
+    "ai.bl.p2":"AI sees tables and fields. It doesn't know what counts as \"gross profit\" in your business, which customer is an \"active customer\", or when a debt is \"overdue\".",
+    "ai.bl.p3":"That's why we start with the business language:",
+    "ai.bl.s1":"We define every business term once, the same way across the whole organization.",
+    "ai.bl.s2":"We link each definition to the data in Priority or NetSuite.",
+    "ai.bl.s3":"We build the AI on that language, so it answers in your terms.",
+    "ai.bl.p4":"Alongside the AI stand the dashboards, reports and alerts, all built on the same language.",
+    "ai.bl.p5":"Ask the AI, open a dashboard, run a report or get an alert: either way, you get the same numbers.",
+    "ai.bl.p6":"The result: fewer arguments about data, faster decisions, and AI you can trust from day one.",
+    "ai.bl.cta":"Schedule an intro call",
     "pk.5.nm":"Interactive AI Agent",
     "pk.5.p":"The fastest way to get a number is to ask someone who knows. But that person isn't always available - especially when you're out of the office, between meetings, or with a customer.",
     "pk.5.s":"An AI agent that works like a colleague who knows your numbers. Ask in plain Hebrew or English, the way you'd ask a person, and <strong>get an answer straight from your phone</strong>, with no dashboard to open. Ask a follow-up without starting over. Answers come from the same data model behind your dashboards, and a test set reruns after every change, on questions the business already knows how to answer: if accuracy falls below the agreed standard, the change does not go live.",

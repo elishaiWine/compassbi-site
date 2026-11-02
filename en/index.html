@@ -1713,6 +1713,63 @@ html.still .hero-rain{display:none}
   color:#fff;font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:var(--weight-bold);letter-spacing:var(--tracking-title);
   text-shadow:0 1px 12px rgba(20,19,60,.55)}
 @media(max-width:640px){.plan-band{aspect-ratio:5/2}}
+
+.bl-home{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){ .bl-home{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px} }
+.bl-text .h-l{margin:0 0 20px}
+.bl-text p{margin:0 0 12px;max-width:52ch;color:var(--ink-dim);line-height:1.65}
+.bl-text a.link-arrow{margin-top:14px;text-decoration:none}
+.bl-hub{margin:0 auto;width:100%;max-width:560px}
+.bl-hub ul{list-style:none;margin:0;padding:0}
+.bl-hub .bl-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.bl-pillars .bl-pillar{position:relative;min-height:240px;box-sizing:border-box;padding:24px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  background:var(--white);border:1px solid var(--border-card);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);color:var(--ink-strong);font-weight:var(--weight-medium);font-size:1rem;line-height:1.2}
+
+.bl-pillars .bl-pillar::after{content:"";position:absolute;inset-inline-start:50%;bottom:-17px;width:2px;height:16px;
+  margin-inline-start:-1px;background:var(--purple-300);transform-origin:bottom}
+.bl-pillar .bl-ico{width:24px;height:24px;fill:none;stroke:var(--brand-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bl-pillar .bl-bars{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:14px}
+.bl-bars i{display:block;height:8px;width:100%;border-radius:var(--radius-sm);background:var(--purple-tint)}
+.bl-bars i:nth-child(2){width:70%}
+.bl-bars i:nth-child(3){width:85%}
+.bl-hub .bl-base{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 20px;
+  border-radius:10px;background:var(--brand-purple);color:var(--white);box-shadow:var(--shadow-overlay);text-align:center}
+.bl-base strong{font-size:1.35rem;line-height:1.1;font-weight:var(--weight-bold)}
+.bl-hub .bl-terms{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
+.bl-terms .bl-term{padding:5px 12px;border-radius:var(--radius-md);background:var(--purple-600);color:var(--white);
+  font-size:.875rem;font-weight:var(--weight-medium);white-space:nowrap}
+
+.bl-hub.in .bl-pillar{animation:bl-rise 4s var(--ease-standard) infinite}
+.bl-hub.in .bl-pillar:nth-child(2){animation-delay:.07s}
+.bl-hub.in .bl-pillar:nth-child(3){animation-delay:.14s}
+.bl-hub.in .bl-pillar:nth-child(4){animation-delay:.21s}
+.bl-hub.in .bl-pillar::after{animation:bl-stub 4s var(--ease-standard) infinite}
+.bl-hub.in .bl-term{animation:bl-lit 4s ease-in-out .7s infinite}
+.bl-hub.in .bl-term:nth-child(2){animation-delay:1.3s}
+.bl-hub.in .bl-term:nth-child(3){animation-delay:1.9s}
+.bl-hub.in .bl-term:nth-child(4){animation-delay:2.5s}
+
+@keyframes bl-rise{0%{clip-path:inset(100% -8px -20px -8px);opacity:1}10%,88%{clip-path:inset(-8px -8px -20px -8px);opacity:1}
+  95%{clip-path:inset(-8px -8px -20px -8px);opacity:0}100%{clip-path:inset(100% -8px -20px -8px);opacity:0}}
+@keyframes bl-stub{0%,10%{transform:scaleY(0)}16%,88%{transform:scaleY(1)}95%,100%{transform:scaleY(0)}}
+@keyframes bl-lit{0%,3%,14%,100%{background:var(--purple-600);color:var(--white)}5%,12%{background:var(--white);color:var(--brand-purple)}}
+
+html.still .bl-hub .bl-pillar,html.still .bl-hub .bl-pillar::after,html.still .bl-hub .bl-term{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  .bl-hub.in .bl-pillar,.bl-hub.in .bl-pillar::after,.bl-hub.in .bl-term{animation:none}
+}
+@media (max-width:560px){
+  .bl-hub .bl-pillars{gap:8px}
+  .bl-pillars .bl-pillar{min-height:184px;padding:18px 4px;font-size:.85rem;gap:8px}
+  .bl-pillar .bl-bars{gap:8px;margin-top:10px;width:76%}
+  .bl-terms .bl-term{font-size:.8rem;padding:4px 10px}
+}
+@media (max-width:359px){
+  .bl-hub .bl-pillars{gap:4px}
+  .bl-pillars .bl-pillar{padding:16px 2px;font-size:.75rem}
+}
 </style>
 
 <div class="atmos" aria-hidden="true"></div>
@@ -1828,6 +1885,38 @@ html.still .hero-rain{display:none}
         </div>
       </div>
     </section>
+    <section>
+      <div class="wrap">
+        <div class="bl-home">
+          <div class="bl-text reveal">
+            <h2 class="h-l" data-i18n="home.bl.h">One Business Language, Everywhere.</h2>
+            <p data-i18n="home.bl.p1">All your business definitions live in one place: what a customer is, profit, available stock and overdue debt.</p>
+            <p data-i18n="home.bl.p2">We build the AI on this business language, and alongside it the dashboards, reports and alerts.</p>
+            <p data-i18n="home.bl.p3">No matter where you ask, the answer is the same.</p>
+            <p data-i18n="home.bl.p4">That way management stops checking numbers and focuses on making decisions.</p>
+            <a class="link-arrow" href="ai/#business-language" data-i18n="home.bl.link">How does it work? <span aria-hidden='true'>→</span></a>
+          </div>
+          <figure class="bl-hub reveal">
+            <ul class="bl-pillars">
+              <li class="bl-pillar"><svg class="bl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span data-i18n="home.bl.c1">AI</span><span class="bl-bars" aria-hidden="true"><i></i><i></i><i></i></span></li>
+              <li class="bl-pillar"><svg class="bl-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span data-i18n="home.bl.c2">Dashboards</span><span class="bl-bars" aria-hidden="true"><i></i><i></i><i></i></span></li>
+              <li class="bl-pillar"><svg class="bl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span data-i18n="home.bl.c3">Reports</span><span class="bl-bars" aria-hidden="true"><i></i><i></i><i></i></span></li>
+              <li class="bl-pillar"><svg class="bl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span data-i18n="home.bl.c4">Alerts</span><span class="bl-bars" aria-hidden="true"><i></i><i></i><i></i></span></li>
+            </ul>
+            <div class="bl-base">
+              <strong data-i18n="home.bl.core">Business language</strong>
+              <ul class="bl-terms">
+                <li class="bl-term" data-i18n="home.bl.t1">Customer</li>
+                <li class="bl-term" data-i18n="home.bl.t2">Profit</li>
+                <li class="bl-term" data-i18n="home.bl.t3">Available stock</li>
+                <li class="bl-term" data-i18n="home.bl.t4">Overdue debt</li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="panelled">
       <div class="wrap">
         <div class="head-block reveal">
@@ -2871,6 +2960,21 @@ html.still .hero-rain{display:none}
     "home.sol.3.h":"Compass Brief",
     "home.sol.3.p":"Prepares the manager's decisions for the morning.",
     "home.sol.link":"Explore the four packages <span aria-hidden='true'>→</span>",
+    "home.bl.h":"One Business Language, Everywhere.",
+    "home.bl.p1":"All your business definitions live in one place: what a customer is, profit, available stock and overdue debt.",
+    "home.bl.p2":"We build the AI on this business language, and alongside it the dashboards, reports and alerts.",
+    "home.bl.p3":"No matter where you ask, the answer is the same.",
+    "home.bl.p4":"That way management stops checking numbers and focuses on making decisions.",
+    "home.bl.link":"How does it work? <span aria-hidden='true'>→</span>",
+    "home.bl.core":"Business language",
+    "home.bl.c1":"AI",
+    "home.bl.c2":"Dashboards",
+    "home.bl.c3":"Reports",
+    "home.bl.c4":"Alerts",
+    "home.bl.t1":"Customer",
+    "home.bl.t2":"Profit",
+    "home.bl.t3":"Available stock",
+    "home.bl.t4":"Overdue debt",
     "home.voices.eyebrow":"Client Stories",
     "home.voices.h":"What Long-Term Partners Say About Working with Us",
     "home.voice.1.q":"We have total visibility over our entire sales operation, field agent performance and global procurement - all in real time. We no longer waste hours searching for and producing reports; we just open the screen and see the answers.",
