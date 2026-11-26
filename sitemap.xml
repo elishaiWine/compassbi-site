@@ -35,17 +35,31 @@
   </url>
   <url>
     <loc>https://compassbi.co.il/manufacturing/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://compassbi.co.il/manufacturing/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://compassbi.co.il/en/manufacturing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compassbi.co.il/en/manufacturing/"/>
   </url>
   <url>
     <loc>https://compassbi.co.il/en/manufacturing/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://compassbi.co.il/manufacturing/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://compassbi.co.il/en/manufacturing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compassbi.co.il/en/manufacturing/"/>
+  </url>
+  <url>
+    <loc>https://compassbi.co.il/manufacturing/avrot-14-days/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://compassbi.co.il/manufacturing/avrot-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://compassbi.co.il/en/manufacturing/avrot-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compassbi.co.il/en/manufacturing/avrot-14-days/"/>
+  </url>
+  <url>
+    <loc>https://compassbi.co.il/en/manufacturing/avrot-14-days/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://compassbi.co.il/manufacturing/avrot-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://compassbi.co.il/en/manufacturing/avrot-14-days/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compassbi.co.il/en/manufacturing/avrot-14-days/"/>
   </url>
   <url>
     <loc>https://compassbi.co.il/logistics/</loc>
