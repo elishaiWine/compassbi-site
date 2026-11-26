@@ -1408,20 +1408,45 @@ html{scroll-padding-top:88px}
 .av-note{margin:0 0 18px;padding:14px 18px;border-radius:var(--edge-sm, 10px);border:1px solid var(--hair-strong, var(--hair));
          font-size:.93rem;color:var(--ink-dim);line-height:1.7}
 
-.av-fig{margin:8px 0 26px}
-.av-fig a{display:block;border-radius:var(--edge);overflow:hidden;box-shadow:var(--ring),var(--elev-2);background:var(--panel)}
-.av-fig a:focus-visible{outline:2px solid var(--brand-purple);outline-offset:3px}
-.av-fig img{display:block;width:100%;height:auto}
-.av-fig figcaption{margin-top:10px;font-size:.9rem;font-weight:600;color:var(--ink-dim);text-align:center}
-.av-ph{margin:6px 0 30px;padding:48px 24px;border-radius:var(--edge);border:1px dashed var(--hair-strong, var(--hair));
-       background:var(--panel-2);text-align:center;color:var(--ink-dim)}
-.av-ph[hidden]{display:none}
+.av-car{margin:6px 0 30px}
+.av-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+          padding:4px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.av-track:focus-visible{outline:2px solid var(--brand-purple);outline-offset:4px;border-radius:var(--edge)}
+.av-slide{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.av-slide a{display:block;border-radius:var(--edge);overflow:hidden;box-shadow:var(--ring),var(--elev-2);background:var(--panel)}
+.av-slide a:focus-visible{outline:2px solid var(--brand-purple);outline-offset:3px}
+.av-slide img{display:block;width:100%;height:auto}
+.av-slide figcaption{margin-top:12px;font-size:.93rem;font-weight:600;color:var(--ink);text-align:center;
+                     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.av-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair-strong, var(--hair));
+               background:var(--white);color:var(--brand-purple);font-size:1.2rem;line-height:1;cursor:pointer;
+               display:grid;place-items:center}
+.av-ctl button:hover{background:var(--panel-2)}
+.av-ctl button:focus-visible{outline:2px solid var(--brand-purple);outline-offset:2px}
+.av-ctl button[disabled]{opacity:.35;cursor:default}
+
+[dir="ltr"] .av-arr{display:inline-block;transform:scaleX(-1)}
+.av-count{min-width:4.5em;text-align:center;font-size:.9rem;color:var(--ink-dim);font-variant-numeric:tabular-nums}
 
 .av-end{margin-top:40px;padding:30px 28px;border-radius:var(--edge);background:var(--panel-2)}
 .av-end p{margin:0 0 12px;color:var(--ink-dim);line-height:1.8}
 .av-end .q{font-size:1.15rem;font-weight:800;color:var(--ink)}
 .av-ctas{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:18px}
 .av-ctas [hidden]{display:none}
+
+.av-demo{margin:4px 0 34px;text-align:center}
+.av-demo-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  min-height:64px;padding:16px 40px;border-radius:var(--radius-pill, 999px);
+  background:var(--brand-purple);color:var(--white);text-decoration:none;
+  font-size:1.25rem;font-weight:800;line-height:1.2;
+  box-shadow:var(--elev-2);transition:transform var(--dur-base) var(--ease-standard),box-shadow var(--dur-base) var(--ease-standard)}
+.av-demo-btn::before{content:"";width:0;height:0;border-block:9px solid transparent;
+  border-left:15px solid var(--white)}            
+.av-demo-btn:hover{transform:translateY(-2px);box-shadow:var(--elev-3, var(--elev-2))}
+.av-demo-btn:focus-visible{outline:3px solid var(--brand-purple);outline-offset:4px}
+.av-demo-btn[hidden]{display:none}
+@media (max-width:560px){ .av-demo-btn{display:flex;width:100%;padding:16px 20px} }
 .av-sign{margin:28px 0 0;font-size:.92rem;font-style:italic;color:var(--ink-dim);line-height:1.7}
 
 .av-form{padding:56px 0;border-top:1px solid var(--hair);margin-top:48px}
@@ -1496,7 +1521,37 @@ html{scroll-padding-top:88px}
     <h2 class="h-l" id="avShots" data-i18n="av.shots.h">What you see on go-live day</h2>
     <p class="av-note" data-i18n="av.note"><strong>Note:</strong> to protect the customer's privacy, the screens in this article show <strong>a sample plant with demo data</strong>. The structure, the measures and the method are the same as what went live.</p>
 
-    <div class="av-ph" id="avPh"><p data-i18n="av.ph">The English screens are on their way.</p></div>
+    <div class="av-car" role="region" aria-roledescription="carousel" aria-labelledby="avShots">
+      <div class="av-track" id="avTrack" tabindex="0">
+        <figure class="av-slide">
+          <a href="../../../assets/av-1.en@2x.webp" target="_blank" rel="noopener"><img src="../../../assets/av-1.en.webp" srcset="../../../assets/av-1.en.webp 1100w, ../../../assets/av-1.en@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="612" alt="Good units year to date, against last year" data-i18n-alt="av.shot.1" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.1">Good units year to date, against last year</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../../assets/av-7.en@2x.webp" target="_blank" rel="noopener"><img src="../../../assets/av-7.en.webp" srcset="../../../assets/av-7.en.webp 1100w, ../../../assets/av-7.en@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="612" alt="OEE and its components by month" data-i18n-alt="av.shot.8" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.8">OEE and its components by month</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../../assets/av-2.en@2x.webp" target="_blank" rel="noopener"><img src="../../../assets/av-2.en.webp" srcset="../../../assets/av-2.en.webp 1100w, ../../../assets/av-2.en@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="612" alt="OEE by work center, sorted by machine hours" data-i18n-alt="av.shot.3" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.3">OEE by work center, sorted by machine hours</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../../assets/av-3.en@2x.webp" target="_blank" rel="noopener"><img src="../../../assets/av-3.en.webp" srcset="../../../assets/av-3.en.webp 1100w, ../../../assets/av-3.en@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="612" alt="Downtime hours by stop category" data-i18n-alt="av.shot.4" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.4">Downtime hours by stop category</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../../assets/av-5.en@2x.webp" target="_blank" rel="noopener"><img src="../../../assets/av-5.en.webp" srcset="../../../assets/av-5.en.webp 1100w, ../../../assets/av-5.en@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="612" alt="Data control: a 0.0 gap against the source system" data-i18n-alt="av.shot.5" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.5">Data control: a 0.0 gap against the source system</figcaption>
+        </figure>
+      </div>
+      <div class="av-ctl" hidden>
+        <button type="button" id="avPrev" aria-label="Previous screen" data-i18n-al="av.prev" aria-controls="avTrack"><span class="av-arr" aria-hidden="true">&rsaquo;</span></button>
+        <span class="av-count" id="avCount" dir="ltr" aria-live="polite">1 / 5</span>
+        <button type="button" id="avNext" aria-label="Next screen" data-i18n-al="av.next" aria-controls="avTrack"><span class="av-arr" aria-hidden="true">&lsaquo;</span></button>
+      </div>
+    </div>
+
+    <p class="av-demo"><a class="av-demo-btn" href="https://app.powerbi.com/view?r=eyJrIjoiZDBmMzM0ZmItMGE4Ny00NGUzLWE4ZjYtNzZhZjVlZDdhNWQ0IiwidCI6IjhhMTAyOTdlLTAyYzEtNGI1MC05YmFlLWY5MWY0OGM5MjVlNSIsImMiOjl9" target="_blank" rel="noopener" id="avDemo" data-i18n="av.demo">See the demo</a></p>
 
     <h3 data-i18n="av.s1.h">We grew 10%. So why not open the champagne?</h3>
     <p data-i18n="av.s1.1">The first screen shows 2.2 million good units year to date, almost 10% more than last year. Sounds excellent.</p>
@@ -1583,7 +1638,6 @@ html{scroll-padding-top:88px}
       <p data-i18n="av.end.p">In a 20-minute intro call we'll go through one Excel file you work with today, and see what your data dictionary needs.</p>
       <div class="av-ctas">
         <a class="btn btn-fill" href="#contact" id="avCta" data-i18n="av.cta">Book an intro call</a>
-        <a class="btn btn-line" href="#" id="avDemo" data-i18n="av.demo" hidden>See the demo</a>
       </div>
     </div>
 
@@ -1737,11 +1791,9 @@ html{scroll-padding-top:88px}
     "av.shot.3":"OEE by work center, sorted by machine hours",
     "av.shot.4":"Downtime hours by stop category",
     "av.shot.5":"Data control: a 0.0 gap against the source system",
-    "av.shot.6":"Production detail: down to the single report",
-    "av.shot.7":"Work orders against last year: where the growth came from",
     "av.shot.8":"OEE and its components by month",
-    "av.shot.9":"Where the machine hours go",
-    "av.ph":"The English screens are on their way.",
+    "av.prev":"Previous screen",
+    "av.next":"Next screen",
     "av.s1.h":"We grew 10%. So why not open the champagne?",
     "av.s1.1":"The first screen shows 2.2 million good units year to date, almost 10% more than last year. Sounds excellent.",
     "av.s1.2":"But on the same screen, in the corner, there's performance: 85.4%, against a target of 94%, and lower than last year too.",
@@ -1943,6 +1995,41 @@ html{scroll-padding-top:88px}
   [].slice.call(document.querySelectorAll("[data-go]")).forEach(function(b){
     b.addEventListener("click", function(){ location.href = "../../#" + b.getAttribute("data-go"); });
   });
+
+  (function carousel(){
+    var track = document.getElementById("avTrack");
+    if(!track) return;                                   // the English copy has none
+    var slides = [].slice.call(track.querySelectorAll(".av-slide")),
+        prev = document.getElementById("avPrev"),
+        next = document.getElementById("avNext"),
+        count = document.getElementById("avCount"),
+        ctl = track.parentNode.querySelector(".av-ctl"), cur = 0;
+    if(!slides.length || !prev || !next || !count || !ctl) return;
+    ctl.hidden = false;
+    function show(i){
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var tr = track.getBoundingClientRect(), sr = slides[i].getBoundingClientRect();
+      track.scrollBy({ left: (sr.left + sr.width / 2) - (tr.left + tr.width / 2), behavior: reduce ? "auto" : "smooth" });
+    }
+    function sync(){
+      var mid = track.getBoundingClientRect().left + track.clientWidth / 2, best = 0, d = Infinity;
+      slides.forEach(function(s, i){
+        var r = s.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid);
+        if(dd < d){ d = dd; best = i; }
+      });
+      cur = best;
+      count.textContent = (cur + 1) + " / " + slides.length;
+      prev.disabled = cur === 0;
+      next.disabled = cur === slides.length - 1;
+    }
+    prev.addEventListener("click", function(){ show(cur - 1); });
+    next.addEventListener("click", function(){ show(cur + 1); });
+    var t = null;
+    track.addEventListener("scroll", function(){ clearTimeout(t); t = setTimeout(sync, 80); }, {passive: true});
+    window.addEventListener("resize", sync);
+    sync();
+  })();
 
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxjLyWhzvqqoN_KSY_yvNNI7oRTln678lNjXOQgZQN_pwsf6_iCU7XTwFUHAgcus3id/exec";
 

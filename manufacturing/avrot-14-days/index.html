@@ -1408,20 +1408,45 @@ html{scroll-padding-top:88px}
 .av-note{margin:0 0 18px;padding:14px 18px;border-radius:var(--edge-sm, 10px);border:1px solid var(--hair-strong, var(--hair));
          font-size:.93rem;color:var(--ink-dim);line-height:1.7}
 
-.av-fig{margin:8px 0 26px}
-.av-fig a{display:block;border-radius:var(--edge);overflow:hidden;box-shadow:var(--ring),var(--elev-2);background:var(--panel)}
-.av-fig a:focus-visible{outline:2px solid var(--brand-purple);outline-offset:3px}
-.av-fig img{display:block;width:100%;height:auto}
-.av-fig figcaption{margin-top:10px;font-size:.9rem;font-weight:600;color:var(--ink-dim);text-align:center}
-.av-ph{margin:6px 0 30px;padding:48px 24px;border-radius:var(--edge);border:1px dashed var(--hair-strong, var(--hair));
-       background:var(--panel-2);text-align:center;color:var(--ink-dim)}
-.av-ph[hidden]{display:none}
+.av-car{margin:6px 0 30px}
+.av-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+          padding:4px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.av-track:focus-visible{outline:2px solid var(--brand-purple);outline-offset:4px;border-radius:var(--edge)}
+.av-slide{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.av-slide a{display:block;border-radius:var(--edge);overflow:hidden;box-shadow:var(--ring),var(--elev-2);background:var(--panel)}
+.av-slide a:focus-visible{outline:2px solid var(--brand-purple);outline-offset:3px}
+.av-slide img{display:block;width:100%;height:auto}
+.av-slide figcaption{margin-top:12px;font-size:.93rem;font-weight:600;color:var(--ink);text-align:center;
+                     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.av-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair-strong, var(--hair));
+               background:var(--white);color:var(--brand-purple);font-size:1.2rem;line-height:1;cursor:pointer;
+               display:grid;place-items:center}
+.av-ctl button:hover{background:var(--panel-2)}
+.av-ctl button:focus-visible{outline:2px solid var(--brand-purple);outline-offset:2px}
+.av-ctl button[disabled]{opacity:.35;cursor:default}
+
+[dir="ltr"] .av-arr{display:inline-block;transform:scaleX(-1)}
+.av-count{min-width:4.5em;text-align:center;font-size:.9rem;color:var(--ink-dim);font-variant-numeric:tabular-nums}
 
 .av-end{margin-top:40px;padding:30px 28px;border-radius:var(--edge);background:var(--panel-2)}
 .av-end p{margin:0 0 12px;color:var(--ink-dim);line-height:1.8}
 .av-end .q{font-size:1.15rem;font-weight:800;color:var(--ink)}
 .av-ctas{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:18px}
 .av-ctas [hidden]{display:none}
+
+.av-demo{margin:4px 0 34px;text-align:center}
+.av-demo-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  min-height:64px;padding:16px 40px;border-radius:var(--radius-pill, 999px);
+  background:var(--brand-purple);color:var(--white);text-decoration:none;
+  font-size:1.25rem;font-weight:800;line-height:1.2;
+  box-shadow:var(--elev-2);transition:transform var(--dur-base) var(--ease-standard),box-shadow var(--dur-base) var(--ease-standard)}
+.av-demo-btn::before{content:"";width:0;height:0;border-block:9px solid transparent;
+  border-left:15px solid var(--white)}            
+.av-demo-btn:hover{transform:translateY(-2px);box-shadow:var(--elev-3, var(--elev-2))}
+.av-demo-btn:focus-visible{outline:3px solid var(--brand-purple);outline-offset:4px}
+.av-demo-btn[hidden]{display:none}
+@media (max-width:560px){ .av-demo-btn{display:flex;width:100%;padding:16px 20px} }
 .av-sign{margin:28px 0 0;font-size:.92rem;font-style:italic;color:var(--ink-dim);line-height:1.7}
 
 .av-form{padding:56px 0;border-top:1px solid var(--hair);margin-top:48px}
@@ -1496,23 +1521,41 @@ html{scroll-padding-top:88px}
     <h2 class="h-l" id="avShots" data-i18n="av.shots.h">מה רואים ביום שעולים לאוויר</h2>
     <p class="av-note" data-i18n="av.note"><strong>הערה:</strong> כדי לשמור על פרטיות הלקוח, המסכים במאמר מציגים <strong>מפעל לדוגמה עם נתוני דמה</strong>. המבנה, המדדים והשיטה זהים למה שעלה לאוויר.</p>
 
-    <div class="av-ph" id="avPh" hidden><p data-i18n="av.ph">המסכים באנגלית בדרך.</p></div>
+    <div class="av-car" role="region" aria-roledescription="carousel" aria-labelledby="avShots">
+      <div class="av-track" id="avTrack" tabindex="0">
+        <figure class="av-slide">
+          <a href="../../assets/av-1@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-1.webp" srcset="../../assets/av-1.webp 1100w, ../../assets/av-1@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="כמות תקינים מתחילת השנה, מול אשתקד" data-i18n-alt="av.shot.1" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.1">כמות תקינים מתחילת השנה, מול אשתקד</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../assets/av-7@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-7.webp" srcset="../../assets/av-7.webp 1100w, ../../assets/av-7@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="OEE ורכיביו לפי חודש" data-i18n-alt="av.shot.8" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.8">OEE ורכיביו לפי חודש</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../assets/av-2@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-2.webp" srcset="../../assets/av-2.webp 1100w, ../../assets/av-2@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="OEE לפי מרכז עבודה, ממוין לפי שעות מכונה" data-i18n-alt="av.shot.3" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.3">OEE לפי מרכז עבודה, ממוין לפי שעות מכונה</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../assets/av-3@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-3.webp" srcset="../../assets/av-3.webp 1100w, ../../assets/av-3@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="שעות השבתה לפי קטגוריית עצירה" data-i18n-alt="av.shot.4" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.4">שעות השבתה לפי קטגוריית עצירה</figcaption>
+        </figure>
+        <figure class="av-slide">
+          <a href="../../assets/av-5@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-5.webp" srcset="../../assets/av-5.webp 1100w, ../../assets/av-5@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="בקרת נתונים: פער 0.0 מול מערכת המקור" data-i18n-alt="av.shot.5" loading="lazy"></a>
+          <figcaption data-i18n="av.shot.5">בקרת נתונים: פער 0.0 מול מערכת המקור</figcaption>
+        </figure>
+      </div>
+      <div class="av-ctl" hidden>
+        <button type="button" id="avPrev" aria-label="המסך הקודם" data-i18n-al="av.prev" aria-controls="avTrack"><span class="av-arr" aria-hidden="true">&rsaquo;</span></button>
+        <span class="av-count" id="avCount" dir="ltr" aria-live="polite">1 / 5</span>
+        <button type="button" id="avNext" aria-label="המסך הבא" data-i18n-al="av.next" aria-controls="avTrack"><span class="av-arr" aria-hidden="true">&lsaquo;</span></button>
+      </div>
+    </div>
+
+    <p class="av-demo"><a class="av-demo-btn" href="https://app.powerbi.com/view?r=eyJrIjoiOWFmYmUzNDEtMzQ2Zi00YWZkLWI3MWMtOTgwZGI3N2M0MDI0IiwidCI6IjhhMTAyOTdlLTAyYzEtNGI1MC05YmFlLWY5MWY0OGM5MjVlNSIsImMiOjl9" target="_blank" rel="noopener" id="avDemo" data-i18n="av.demo">לראות דמו</a></p>
 
     <h3 data-i18n="av.s1.h">גדלנו ב-10%. אז למה לא לפתוח שמפניה?</h3>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-1@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-1.webp" srcset="../../assets/av-1.webp 1100w, ../../assets/av-1@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="כמות תקינים מתחילת השנה, מול אשתקד" data-i18n-alt="av.shot.1" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.1">כמות תקינים מתחילת השנה, מול אשתקד</figcaption>
-    </figure>
-
     <p data-i18n="av.s1.1">המסך הראשון מראה 2.2 מיליון יחידות תקינות מתחילת השנה, כמעט 10% יותר מאשתקד. נשמע מצוין.</p>
     <p data-i18n="av.s1.2">אבל באותו מסך, בפינה, מופיעה התפוקה: 85.4%, מול יעד של 94%, ונמוכה גם מאשתקד.</p>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-6@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-6.webp" srcset="../../assets/av-6.webp 1100w, ../../assets/av-6@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="פקודות עבודה מול אשתקד: מאיפה הגיעה הצמיחה" data-i18n-alt="av.shot.7" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.7">פקודות עבודה מול אשתקד: מאיפה הגיעה הצמיחה</figcaption>
-    </figure>
-
     <p data-i18n="av.s1.3">כשיורדים מסך אחד למטה, רואים מאיפה הגיעה הצמיחה: 5.5% יותר פקודות עבודה. <strong>עשינו יותר, לא עשינו טוב יותר.</strong> זה הבדל שאקסל של סוף חודש כמעט אף פעם לא מראה.</p>
 
     <h3 data-i18n="av.s2.h">ההפסדים מצטברים ב-OEE</h3>
@@ -1524,55 +1567,19 @@ html{scroll-padding-top:88px}
     </ul>
     <p data-i18n="av.s2.2">ההפסדים לא מתחלקים, הם מצטברים: כל הפסד חל על מה שנשאר מהקודם. לכן מכפילים את שלושת הרכיבים:</p>
     <p class="av-formula" data-i18n="av.s2.f">85.6% זמינות × 85.4% תפוקה × 99.6% איכות = <strong>72.8% OEE</strong></p>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-7@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-7.webp" srcset="../../assets/av-7.webp 1100w, ../../assets/av-7@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="OEE ורכיביו לפי חודש" data-i18n-alt="av.shot.8" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.8">OEE ורכיביו לפי חודש</figcaption>
-    </figure>
-
     <p data-i18n="av.s2.3">בשעות זה נראה ככה: <strong>מכל 10 שעות שהמכונה זמינה, נשארות 7.3 שעות של מוצר תקין בקצב התקן.</strong> שעה וחצי הולכת על עצירות, עוד שעה ורבע על קצב איטי מהתקן, וכמעט כלום על איכות.</p>
     <p data-i18n="av.s2.4">כמעט שלוש שעות מכל עשר הן פוטנציאל לשיפור, בלי מכונה חדשה ובלי משמרת נוספת. השאלה היא רק לאן הן הולכות, ועל זה עונים המסכים הבאים.</p>
 
     <h3 data-i18n="av.s3.h">איפה הכסף</h3>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-2@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-2.webp" srcset="../../assets/av-2.webp 1100w, ../../assets/av-2@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="OEE לפי מרכז עבודה, ממוין לפי שעות מכונה" data-i18n-alt="av.shot.3" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.3">OEE לפי מרכז עבודה, ממוין לפי שעות מכונה</figcaption>
-    </figure>
-
     <p data-i18n="av.s3.1">כשממיינים את מרכזי העבודה לפי שעות מכונה, התמונה מתבהרת. מרכז עבודה אחד לוקח חמישית מכל שעות המפעל, ועובד ב-70% מהתקן. כל נקודה שמשפרים בו שווה יותר מכל נקודה בכל מקום אחר.</p>
     <p data-i18n="av.s3.2">ובאותה טבלה יש גם מרכז עבודה עם OEE של 120%. אף מכונה לא עובדת מהר יותר ממה שאפשר, אז 120% הוא לא הישג אלא <strong>תקן רופף</strong> במערכת. גם זה ממצא, ולפעמים הוא חשוב יותר: כל תכנון הייצור והתמחור נשען על התקנים האלה.</p>
 
     <h3 data-i18n="av.s4.h">למה המכונה עומדת</h3>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-8@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-8.webp" srcset="../../assets/av-8.webp 1100w, ../../assets/av-8@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="לאן הולכות שעות המכונה" data-i18n-alt="av.shot.9" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.9">לאן הולכות שעות המכונה</figcaption>
-    </figure>
-
     <p data-i18n="av.s4.1">מבין שלושת הרכיבים, הפער הגדול ביותר הוא בזמינות: 85.6% מול יעד של 98%. כלומר הבעיה היא לא איך עובדים, אלא כמה זמן המכונה עומדת.</p>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-3@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-3.webp" srcset="../../assets/av-3.webp 1100w, ../../assets/av-3@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="שעות השבתה לפי קטגוריית עצירה" data-i18n-alt="av.shot.4" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.4">שעות השבתה לפי קטגוריית עצירה</figcaption>
-    </figure>
-
     <p data-i18n="av.s4.2">כשפותחים את סיבות העצירה מתברר שהיו כ-2,700 שעות השבתה, ו-58% מהן אחזקה. בתוך האחזקה, קבוצת מכונות אחת לבדה לקחה 253 שעות.</p>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-4@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-4.webp" srcset="../../assets/av-4.webp 1100w, ../../assets/av-4@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="פירוט ייצור: עד הדיווח הבודד" data-i18n-alt="av.shot.6" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.6">פירוט ייצור: עד הדיווח הבודד</figcaption>
-    </figure>
-
     <p data-i18n="av.s4.3">עכשיו יודעים על מה לפתוח ישיבה, ועם מי. ומכאן אפשר לרדת לכל מרכז עבודה, פריט, מדווח, עד הדיווח הבודד. בלי לבקש מאף אחד אקסל.</p>
 
     <h3 data-i18n="av.s5.h">למה מאמינים למספר</h3>
-
-    <figure class="av-fig">
-      <a href="../../assets/av-5@2x.webp" target="_blank" rel="noopener"><img src="../../assets/av-5.webp" srcset="../../assets/av-5.webp 1100w, ../../assets/av-5@2x.webp 1920w" sizes="(min-width:780px) 720px, calc(100vw - 56px)" width="1100" height="584" alt="בקרת נתונים: פער 0.0 מול מערכת המקור" data-i18n-alt="av.shot.5" loading="lazy"></a>
-      <figcaption data-i18n="av.shot.5">בקרת נתונים: פער 0.0 מול מערכת המקור</figcaption>
-    </figure>
-
     <p data-i18n="av.s5.1">כל מה שתיארתי שווה משהו רק אם סומכים על המספרים. לכן יש במערכת מסך שתפקידו היחיד לבדוק את עצמה: הוא משווה את מה שדווח במערכת המקור למה שמוצג בדוחות. הפער: 0.0.</p>
     <p data-i18n="av.s5.2">הסיבה שהפער אפס היא <strong>מילון הנתונים</strong>. לכל מושג עסקי יש הגדרה אחת, והוא מחושב פעם אחת, במחסן הנתונים. כל הדוחות קוראים מאותו מקום. מי שרוצה לשנות הגדרה משנה אותה במילון ובמחסן הנתונים, לא בדוח.</p>
   </section>
@@ -1615,7 +1622,7 @@ html{scroll-padding-top:88px}
     <h2 class="h-l" id="avWho" data-i18n="av.who.h">למי זה מתאים</h2>
     <p data-i18n="av.who.p">לא כל מפעל מוכן לעלות לאוויר בשבועיים. ישנם סימנים המצביעים על מוכנות ארגונית:</p>
     <ol>
-      <li data-i18n="av.who.1"><strong>הנתונים במערכת ה-ERP מטויבים.</strong> הדיווחים מרצפת הייצור שלמים ואמינים.</li>
+      <li data-i18n="av.who.1"><strong>הנתונים במערכת ה-ERP מטוייבים.</strong> הדיווחים מרצפת הייצור שלמים ואמינים.</li>
       <li data-i18n="av.who.2"><strong>יש שגרות ניהוליות מאקסלים.</strong> כבר מודדים ומתנהלים לפי מספרים, רק בעבודה ידנית.</li>
     </ol>
     <p data-i18n="av.who.3">אם יש לכם אקסלים שמנהלים לפיהם את המפעל, אתם כבר באמצע הדרך. אנחנו רק מחברים אותם למערכת, ומחשבים כל מושג עסקי פעם אחת.</p>
@@ -1631,7 +1638,6 @@ html{scroll-padding-top:88px}
       <p data-i18n="av.end.p">בשיחת היכרות של 20 דקות נעבור יחד על אקסל אחד שאתם עובדים איתו היום, ונראה מה מילון הנתונים שלכם צריך.</p>
       <div class="av-ctas">
         <a class="btn btn-fill" href="#contact" id="avCta" data-i18n="av.cta">לקביעת שיחת היכרות</a>
-        <a class="btn btn-line" href="#" id="avDemo" data-i18n="av.demo" hidden>לראות דמו</a>
       </div>
     </div>
 
@@ -1785,11 +1791,9 @@ html{scroll-padding-top:88px}
     "av.shot.3":"OEE by work center, sorted by machine hours",
     "av.shot.4":"Downtime hours by stop category",
     "av.shot.5":"Data control: a 0.0 gap against the source system",
-    "av.shot.6":"Production detail: down to the single report",
-    "av.shot.7":"Work orders against last year: where the growth came from",
     "av.shot.8":"OEE and its components by month",
-    "av.shot.9":"Where the machine hours go",
-    "av.ph":"The English screens are on their way.",
+    "av.prev":"Previous screen",
+    "av.next":"Next screen",
     "av.s1.h":"We grew 10%. So why not open the champagne?",
     "av.s1.1":"The first screen shows 2.2 million good units year to date, almost 10% more than last year. Sounds excellent.",
     "av.s1.2":"But on the same screen, in the corner, there's performance: 85.4%, against a target of 94%, and lower than last year too.",
@@ -1991,6 +1995,41 @@ html{scroll-padding-top:88px}
   [].slice.call(document.querySelectorAll("[data-go]")).forEach(function(b){
     b.addEventListener("click", function(){ location.href = "../../#" + b.getAttribute("data-go"); });
   });
+
+  (function carousel(){
+    var track = document.getElementById("avTrack");
+    if(!track) return;                                   // the English copy has none
+    var slides = [].slice.call(track.querySelectorAll(".av-slide")),
+        prev = document.getElementById("avPrev"),
+        next = document.getElementById("avNext"),
+        count = document.getElementById("avCount"),
+        ctl = track.parentNode.querySelector(".av-ctl"), cur = 0;
+    if(!slides.length || !prev || !next || !count || !ctl) return;
+    ctl.hidden = false;
+    function show(i){
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var tr = track.getBoundingClientRect(), sr = slides[i].getBoundingClientRect();
+      track.scrollBy({ left: (sr.left + sr.width / 2) - (tr.left + tr.width / 2), behavior: reduce ? "auto" : "smooth" });
+    }
+    function sync(){
+      var mid = track.getBoundingClientRect().left + track.clientWidth / 2, best = 0, d = Infinity;
+      slides.forEach(function(s, i){
+        var r = s.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid);
+        if(dd < d){ d = dd; best = i; }
+      });
+      cur = best;
+      count.textContent = (cur + 1) + " / " + slides.length;
+      prev.disabled = cur === 0;
+      next.disabled = cur === slides.length - 1;
+    }
+    prev.addEventListener("click", function(){ show(cur - 1); });
+    next.addEventListener("click", function(){ show(cur + 1); });
+    var t = null;
+    track.addEventListener("scroll", function(){ clearTimeout(t); t = setTimeout(sync, 80); }, {passive: true});
+    window.addEventListener("resize", sync);
+    sync();
+  })();
 
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxjLyWhzvqqoN_KSY_yvNNI7oRTln678lNjXOQgZQN_pwsf6_iCU7XTwFUHAgcus3id/exec";
 
