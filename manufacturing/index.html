@@ -1372,7 +1372,7 @@ html.still .bl-hub .bl-pillar,html.still .bl-hub .bl-pillar::after,html.still .b
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 
 .mf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
-        padding:18px 0;border-bottom:1px solid var(--hair, #E4E0D8)}
+        padding-block:18px;border-bottom:1px solid var(--hair, #E4E0D8)}
 
 html{scroll-padding-top:88px}
 .mf-bar{position:sticky;top:0;z-index:20;background:var(--white, #fff)}
@@ -1382,7 +1382,7 @@ html{scroll-padding-top:88px}
 .mf-nav .btn{min-height:44px;padding:10px 20px;font-size:.92rem;white-space:nowrap}
 @media (max-width:559px){
   .mf-nav-link{display:none}
-  .mf-bar{padding:12px 0;gap:10px}
+  .mf-bar{padding-block:12px;gap:10px}
   .mf-nav .btn{padding:10px 14px}
 }
 
@@ -1406,9 +1406,19 @@ html{scroll-padding-top:88px}
   .mf-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding-block:64px 72px}
 }
 
-.mf-sec{padding:56px 0;border-top:1px solid var(--hair, #E4E0D8)}
+.mf-sec{padding-block:56px;border-top:1px solid var(--hair, #E4E0D8)}
 .mf-sec h2{margin:0 0 18px}
 .mf-sec > p{max-width:62ch;color:var(--ink-dim)}
+
+.mf-vid{margin:8px 0 0}
+.mf-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;
+          border-radius:var(--edge, 14px);box-shadow:var(--ring),var(--elev-2);background:var(--panel, #fff)}
+@media (max-width:600px){ .mf-video{aspect-ratio:4/5} }
+.mf-vid-note{margin-top:8px;font-size:.82rem;color:var(--ink-dim)}
+.mf-vid-tr{margin-top:12px}
+.mf-vid-tr ol{margin:0 0 16px;padding-inline-start:1.4em;color:var(--ink-dim)}
+.mf-vid-tr li{margin:6px 0}
+.mf-vid-link{margin:16px 0 0}
 
 .mf-mod{display:grid;gap:32px;align-items:start}
 .mf-parts{display:grid;gap:22px}
@@ -1475,7 +1485,7 @@ html{scroll-padding-top:88px}
 .mf-form .h-l{font-size:clamp(1.4rem,2.4vw,1.9rem)}
 @media (max-width:560px){
   .mf-hero{padding-block:32px 40px}
-  .mf-sec{padding:40px 0}
+  .mf-sec{padding-block:40px}
   .mf-ctas .btn{width:100%}
   .mf-form .modal-row{grid-template-columns:1fr}
 }
@@ -1552,6 +1562,33 @@ html{scroll-padding-top:88px}
         <img class="mf-shot" src="../assets/mod-07-2.webp" srcset="../assets/mod-07-2.webp 1100w, ../assets/mod-07-2@2x.webp 1586w" sizes="(min-width:900px) 580px, calc(100vw - 56px)" width="1100" height="619" alt="כמות שיוצרה מול יעד לפי חודשים" data-i18n-alt="mf.mod.alt" loading="lazy">
       </figure>
     </div>
+  </section>
+
+  <section class="wrap mf-sec" aria-labelledby="mfVid">
+    <h2 class="h-l" id="mfVid" data-i18n="mf.vid.h">ניתוח ייצור חודשי, ב-40 שניות</h2>
+    <p data-i18n="mf.vid.sub">מהמפעל כולו, למרכז עבודה אחד, לסיבת העצירה. על הנתונים שכבר יש לכם ב-Priority.</p>
+    <figure class="mf-vid">
+      <video class="mf-video" id="mfVideo"
+             data-wide="../assets/mfv-16x9.mp4" data-tall="../assets/mfv-4x5.mp4"
+             data-poster-wide="../assets/mfv-16x9.webp" data-poster-tall="../assets/mfv-4x5.webp"
+             poster="../assets/mfv-16x9.webp"
+             preload="metadata" muted loop playsinline controls
+             aria-label="סרטון דמו של 40 שניות בדשבורד הייצור: כמות שיוצרה לפי מרכז עבודה, OEE מול יעד, ושעות השבתה לפי סיבה"
+             data-i18n-al="mf.vid.aria"></video>
+      <figcaption class="mf-vid-note" data-i18n="mf.vid.demo">נתוני דמו</figcaption>
+    </figure>
+    <details class="mf-q mf-vid-tr"><summary data-i18n="mf.vid.tr">תמליל הכיתוביות</summary>
+      <ol>
+        <li data-i18n="mf.vid.c1"><strong>כמה ייצרנו?</strong> כל מרכזי העבודה, חודש מול חודש</li>
+        <li data-i18n="mf.vid.c2"><strong>Frame Cut 4 מתחילת השנה:</strong> 16.5% יותר יחידות תקינות מאשתקד</li>
+        <li data-i18n="mf.vid.c3"><strong>Frame Cut 4 בנובמבר:</strong> כמעט פי 2 פקודות עבודה, כל אחת קטנה ברבע</li>
+        <li data-i18n="mf.vid.c4"><strong>כמה יעיל?</strong> OEE לכל מרכז עבודה, מול היעד</li>
+        <li data-i18n="mf.vid.c5"><strong>OEE של 60% מול יעד של 76%:</strong> הבעיה היא זמינות, המכונה לא עבדה מספיק שעות</li>
+        <li data-i18n="mf.vid.c6"><strong>חודש חריג או דפוס?</strong> הזמינות היא הרכיב החלש לאורך כל השנה</li>
+        <li data-i18n="mf.vid.c7"><strong>למה המכונה עמדה?</strong> 47 שעות השבתה בנובמבר, החלק הגדול על אחזקה</li>
+        <li data-i18n="mf.vid.c8"><strong>זום אאוט לכל המפעל:</strong> אחזקה היא כמעט חצי משעות ההשבתה</li>
+      </ol></details>
+    <p class="mf-vid-link"><a href="./avrot-14-days/" data-i18n="mf.vid.link">איך זה עלה באברות תוך 14 יום</a></p>
   </section>
 
   <section class="wrap mf-sec" aria-label="Compass BI">
@@ -1779,6 +1816,20 @@ html{scroll-padding-top:88px}
     "mf.mod.s":"One module that puts <strong>plan against actual</strong> for every work center and machine: quantity produced against target and potential, open and late work orders, and how much of the time the machine really ran - with OEE for every machine.",
     "mf.mod.i":"Quantity produced against target and potential · attainment per machine · open and late work orders · OEE · weekly and monthly trend",
     "mf.mod.alt":"Quantity produced against target by work center, weekly trend",
+    "mf.vid.h":"Monthly production analysis, in 40 seconds",
+    "mf.vid.sub":"From the whole plant, to one work center, to the reason it stopped. On the data you already have in Priority.",
+    "mf.vid.aria":"40-second demo of the production dashboard: output by work center, OEE against target, and downtime hours by reason",
+    "mf.vid.demo":"Demo data",
+    "mf.vid.tr":"Caption transcript",
+    "mf.vid.link":"How it went live at Avrot in 14 days",
+    "mf.vid.c1":"<strong>How much did we make?</strong> Every work center, month by month",
+    "mf.vid.c2":"<strong>Frame Cut 4, year to date:</strong> 16% more good units per month than last year",
+    "mf.vid.c3":"<strong>Frame Cut 4 in November:</strong> 44% more work orders, each one a third smaller",
+    "mf.vid.c4":"<strong>How efficient were we?</strong> OEE for every work center, against target",
+    "mf.vid.c5":"<strong>OEE of 61% against a 76% target:</strong> The problem is availability: 77% against 90%",
+    "mf.vid.c6":"<strong>One bad month, or a pattern?</strong> Availability is below target all year: 78% against 90%",
+    "mf.vid.c7":"<strong>Why did the machine stop?</strong> 47 hours of downtime in November, most of it maintenance",
+    "mf.vid.c8":"<strong>Zoom out to the whole plant:</strong> Maintenance is more than half of all downtime",
     "mf.more.p":"The data comes from Priority, and metrics are calculated once in the data warehouse, so the numbers stay consistent across every report.",
     "mf.m3.h":"Inventory &amp; Procurement Forecasting",
     "mf.m3.p":"What is missing, what is stuck on the shelf and what needs to be ordered this month.",
@@ -1986,6 +2037,49 @@ html{scroll-padding-top:88px}
       if(i) el.style.transitionDelay = (i * 90) + "ms";
       io.observe(el);
     });
+  })();
+
+  (function demoVideo(){
+    var v = document.getElementById("mfVideo");
+    if(!v) return;
+    var mq = window.matchMedia("(max-width:600px)");
+    var cur = mq.matches ? "tall" : "wide", loaded = false, told = false;
+    v.setAttribute("poster", v.getAttribute("data-poster-" + cur));
+    function still(){
+      return (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+             document.documentElement.classList.contains("still");
+    }
+    function load(){ if(loaded) return; loaded = true; v.src = v.getAttribute("data-" + cur); }
+    function onShape(){
+      var next = mq.matches ? "tall" : "wide";
+      if(next === cur) return;
+      cur = next;
+      v.setAttribute("poster", v.getAttribute("data-poster-" + cur));
+      if(!loaded) return;
+      var playing = !v.paused, t = v.currentTime;
+      v.addEventListener("loadedmetadata", function once(){
+        v.removeEventListener("loadedmetadata", once);
+        try{ v.currentTime = t; }catch(e){}
+        if(playing) v.play().catch(function(){});
+      });
+      v.src = v.getAttribute("data-" + cur);
+    }
+    if(mq.addEventListener) mq.addEventListener("change", onShape); else if(mq.addListener) mq.addListener(onShape);
+    v.addEventListener("play", function(){
+      if(told) return; told = true;
+      if(window.plausible){ try{ window.plausible("DemoVideo", {props: {page: "manufacturing"}}); }catch(e){} }
+    });
+    if(!("IntersectionObserver" in window)){ load(); return; }
+    var near = new IntersectionObserver(function(es){
+      if(es.some(function(e){ return e.isIntersecting; })){ load(); near.disconnect(); }
+    }, {rootMargin: "300px 0px"});
+    near.observe(v);
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.intersectionRatio >= .5){ load(); if(!still() && v.paused) v.play().catch(function(){}); }
+        else if(!v.paused) v.pause();
+      });
+    }, {threshold: [0, .5]}).observe(v);
   })();
 
   var see = document.getElementById("mfSee");
